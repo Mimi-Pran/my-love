@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            animation: fadeIn 2s ease-in;
+        }
+
+        /* Animasi Jantung Berdetak */
+        .heart {
+            background-color: #ff4d6d;
+            display: inline-block;
+            height: 50px;
+            margin: 0 10px;
+            position: relative;
+            top: 0;
+            transform: rotate(-45deg);
+            width: 50px;
+            animation: beat 0.8s infinite alternate;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: "";
+            background-color: #ff4d6d;
+            border-radius: 50%;
+            height: 50px;
+            position: absolute;
+            width: 50px;
+        }
+
+        .heart:before {
+            top: -25px;
+            left: 0;
+        }
+
+        .heart:after {
+            left: 25px;
+            top: 0;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2) rotate(-45deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-top: 30px;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .emojis {
+            font-size: 2rem;
+            margin-top: 20px;
+        }
+
+        /* Animasi melayang untuk bunga */
+        .floating-flowers {
+            position: absolute;
+            top: -10%;
+            animation: fall 5s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="heart"></div>
+        <h1>Untuk Sayangku 💖</h1>
+        <p>
+            Terima kasih sudah hadir dan mewarnai hari-hariku.<br>
+            Kamu adalah alasan di balik senyumku hari ini. 🌹
+        </p>
+        <div class="emojis">
+            ✨ 🥰 💍 ✨
+        </div>
+    </div>
+
+    <!-- Menambahkan kelopak bunga berjatuhan sederhana -->
+    <script>
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.classList.add('floating-flowers');
+            flower.innerHTML = '🌸';
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = Math.random() * 3 + 2 + 's';
+            flower.style.opacity = Math.random();
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, 5000);
+        }
+
+        setInterval(createFlower, 300);
+    </script>
+</body>
+</html>
